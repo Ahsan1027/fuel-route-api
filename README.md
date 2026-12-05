@@ -12,7 +12,7 @@ the **cheapest places to buy fuel** along it, and the **total fuel cost**. The t
 | Routing API | **1 call per trip** (OSRM, free, no key; OpenRouteService optional) |
 | Speed | ~1.2 s for a new trip (almost all of it the routing call), ~40 ms for a repeated trip |
 | Optimiser | Exact dynamic program, checked against a MILP solver in the test suite |
-| Tests | 51, all offline |
+| Tests | 52, all offline |
 
 ---
 
@@ -242,7 +242,7 @@ The overrides cover three cases:
 ## Tests
 
 ```bash
-python manage.py test route_planner      # 51 tests, ~5 s, no network needed
+python manage.py test route_planner      # 52 tests, ~5 s, no network needed
 ```
 
 | File | What it covers |

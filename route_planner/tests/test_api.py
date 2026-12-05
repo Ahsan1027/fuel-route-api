@@ -126,5 +126,9 @@ class RouteApiTests(TestCase):
         self.assertEqual(bad.status_code, 400)
         self.assertContains(bad, "not a US state", status_code=400)
 
+    def test_home_page_opens_the_map(self):
+        resp = self.client.get("/")
+        self.assertRedirects(resp, "/api/route/map/")
+
     def test_health(self):
         self.assertEqual(self.client.get("/api/health/").json(), {"status": "ok"})
