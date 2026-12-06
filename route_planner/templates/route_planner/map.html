@@ -91,7 +91,10 @@
 <script>
   const map = L.map("map", { preferCanvas: true }).setView([39.5, -98.35], 4);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 18, attribution: "&copy; OpenStreetMap contributors"
+    maxZoom: 18, attribution: "&copy; OpenStreetMap contributors",
+    // Django sends "Referrer-Policy: same-origin", which drops the Referer on tile requests.
+    // OSM's tile policy blocks requests without one, so send our origin for tiles only.
+    referrerPolicy: "strict-origin-when-cross-origin"
   }).addTo(map);
 
   const dataEl = document.getElementById("plan-data");
